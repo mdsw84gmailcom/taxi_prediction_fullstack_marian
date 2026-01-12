@@ -30,9 +30,25 @@ def clean_missing_values(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+# IQR based outlier cleaning
+def remove_outliers_iqr(df: pd.DataFrame, col: str) -> pd.DataFrame:
+    Q1 = df[col].quantile(0.25)
+    Q3 = df[col].quantile(0.75)
+    IQR = Q3 - Q1
+    lower = Q1 - 1.5 * IQR
+    upper = Q3 + 1.5 * IQR
+    return df[(df[col] >= lower) & (df[col] <= upper)]
+
+
 def main():
     df = pd.read_csv(TAXI_CSV_PATH)
+    # Handle missing values
     df2 = clean_missing_values(df)
+
+    # Remove outliers using IQR
+    for col in ["Trip_Price", "Trip_Distance_km", "Trip_Duration_Minutes"]:
+        df2 = remove_outliers_iqr(df2, col)
+
     print("Before:", df.shape)
     print("After:", df2.shape)
     print("Missing after cleaning:\n", df2.isna().sum())
