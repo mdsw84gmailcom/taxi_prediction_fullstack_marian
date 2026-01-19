@@ -16,7 +16,6 @@ async def get_route(origin: str, destination: str) -> dict:
     params = {
         "origin": origin,
         "destination": destination,
-        "region": "se",
         "key": api_key,
     }
 

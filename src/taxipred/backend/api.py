@@ -17,7 +17,7 @@ class TaxiInput(BaseModel):
     Trip_Distance_km: float = Field(gt=0)
     Trip_Duration_Minutes: float = Field(gt=0)
     Passenger_Count: int = Field(ge=1, le=6)
-    Time_Of_Day: str
+    Time_of_Day: str
 
 
 class PredictionOutput(BaseModel):
