@@ -11,7 +11,7 @@ class GoogleMapsError(Exception):
 async def get_route(origin: str, destination: str) -> dict:
     api_key = os.getenv("GOOGLE_MAPS_API_KEY")
     if not api_key:
-        raise GoogleMapsError("Missing: GOOLE_MAPS_API_KEY")
+        raise GoogleMapsError("Missing: GOOGLE_MAPS_API_KEY")
 
     params = {
         "origin": origin,
